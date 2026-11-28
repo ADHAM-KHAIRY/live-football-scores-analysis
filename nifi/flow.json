@@ -1,0 +1,409 @@
+{
+  "encodingVersion": {
+    "majorVersion": 2,
+    "minorVersion": 0
+  },
+  "maxTimerDrivenThreadCount": 10,
+  "maxEventDrivenThreadCount": 1,
+  "registries": [],
+  "parameterContexts": [],
+  "parameterProviders": [],
+  "controllerServices": [],
+  "reportingTasks": [],
+  "templates": [],
+  "rootGroup": {
+    "identifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+    "instanceIdentifier": "23a0fc82-01a2-1000-5e39-7283f8f91e61",
+    "name": "NiFi Flow",
+    "comments": "",
+    "position": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "88649459-1699-3bb3-bb54-cc192e99f637",
+        "instanceIdentifier": "23a11500-01a2-1000-82c2-c35480054985",
+        "name": "Write rejected events (Kafka: football_rejected)",
+        "comments": "",
+        "position": {
+          "x": 650.0,
+          "y": 250.0
+        },
+        "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-2-6-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "compression.type": "none",
+          "attribute-name-regex": "reject_reason",
+          "bootstrap.servers": "kafka:9092",
+          "sasl.mechanism": "GSSAPI",
+          "max.block.ms": "5 sec",
+          "message-header-encoding": "UTF-8",
+          "ack.wait.time": "5 secs",
+          "use-transactions": "false",
+          "acks": "all",
+          "security.protocol": "PLAINTEXT",
+          "max.request.size": "1 MB",
+          "sasl.token.auth": "false",
+          "Failure Strategy": "Route to Failure",
+          "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+          "topic": "football_rejected",
+          "key-attribute-encoding": "utf-8"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "RUNNING",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "5b0e04b4-75c7-3286-a0af-194bbeffa4e7",
+        "instanceIdentifier": "23a114f3-01a2-1000-7d07-663a810fa185",
+        "name": "3. Write clean events (Kafka: football_clean)",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 500.0
+        },
+        "type": "org.apache.nifi.processors.kafka.pubsub.PublishKafka_2_6",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-2-6-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "compression.type": "none",
+          "bootstrap.servers": "kafka:9092",
+          "sasl.mechanism": "GSSAPI",
+          "max.block.ms": "5 sec",
+          "message-header-encoding": "UTF-8",
+          "ack.wait.time": "5 secs",
+          "use-transactions": "false",
+          "acks": "all",
+          "security.protocol": "PLAINTEXT",
+          "max.request.size": "1 MB",
+          "sasl.token.auth": "false",
+          "Failure Strategy": "Route to Failure",
+          "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+          "topic": "football_clean",
+          "key-attribute-encoding": "utf-8"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "RUNNING",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "23c2a35e-966f-3887-95c3-041fc44775e5",
+        "instanceIdentifier": "23a11407-01a2-1000-a45c-f1ce7308856f",
+        "name": "1. Read raw events (Kafka: football_raw)",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "type": "org.apache.nifi.processors.kafka.pubsub.ConsumeKafka_2_6",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-2-6-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "Commit Offsets": "true",
+          "group.id": "nifi",
+          "bootstrap.servers": "kafka:9092",
+          "topic_type": "names",
+          "max-uncommit-offset-wait": "1 secs",
+          "sasl.mechanism": "GSSAPI",
+          "honor-transactions": "false",
+          "message-header-encoding": "UTF-8",
+          "max.poll.records": "10000",
+          "security.protocol": "PLAINTEXT",
+          "sasl.token.auth": "false",
+          "Communications Timeout": "60 secs",
+          "topic": "football_raw",
+          "separate-by-key": "false",
+          "key-attribute-encoding": "utf-8",
+          "auto.offset.reset": "earliest"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "RUNNING",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "bf165a73-3c28-337b-af14-8591a6269b3d",
+        "instanceIdentifier": "23a11447-01a2-1000-c2e8-d145e0ae877b",
+        "name": "2. Clean event (clean_event.groovy)",
+        "comments": "",
+        "position": {
+          "x": 0.0,
+          "y": 250.0
+        },
+        "type": "org.apache.nifi.processors.script.ExecuteScript",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-scripting-nar",
+          "version": "1.28.1"
+        },
+        "properties": {
+          "Script File": "/football/clean_event.groovy",
+          "Script Engine": "Groovy"
+        },
+        "propertyDescriptors": {},
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "RUNNING",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "a2dcc420-9651-3f0b-ba2a-1cade2fa167d",
+        "instanceIdentifier": "23a11512-01a2-1000-4e70-d8f341e129cd",
+        "source": {
+          "id": "23c2a35e-966f-3887-95c3-041fc44775e5",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "1. Read raw events (Kafka: football_raw)",
+          "comments": "",
+          "instanceIdentifier": "23a11407-01a2-1000-a45c-f1ce7308856f"
+        },
+        "destination": {
+          "id": "bf165a73-3c28-337b-af14-8591a6269b3d",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "2. Clean event (clean_event.groovy)",
+          "comments": "",
+          "instanceIdentifier": "23a11447-01a2-1000-c2e8-d145e0ae877b"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "e9454fd0-bacf-30f3-82b4-8bcd43a54ea8",
+        "instanceIdentifier": "23a11543-01a2-1000-6e05-8004508d519f",
+        "source": {
+          "id": "88649459-1699-3bb3-bb54-cc192e99f637",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "Write rejected events (Kafka: football_rejected)",
+          "comments": "",
+          "instanceIdentifier": "23a11500-01a2-1000-82c2-c35480054985"
+        },
+        "destination": {
+          "id": "88649459-1699-3bb3-bb54-cc192e99f637",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "Write rejected events (Kafka: football_rejected)",
+          "comments": "",
+          "instanceIdentifier": "23a11500-01a2-1000-82c2-c35480054985"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "3a0e74eb-6721-36db-a95c-03f96cbc4e81",
+        "instanceIdentifier": "23a1153a-01a2-1000-c841-ed98d5ac0355",
+        "source": {
+          "id": "bf165a73-3c28-337b-af14-8591a6269b3d",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "2. Clean event (clean_event.groovy)",
+          "comments": "",
+          "instanceIdentifier": "23a11447-01a2-1000-c2e8-d145e0ae877b"
+        },
+        "destination": {
+          "id": "88649459-1699-3bb3-bb54-cc192e99f637",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "Write rejected events (Kafka: football_rejected)",
+          "comments": "",
+          "instanceIdentifier": "23a11500-01a2-1000-82c2-c35480054985"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "18baaea4-afcc-3d73-b20e-5ae0451503a1",
+        "instanceIdentifier": "23a11532-01a2-1000-0bb7-a62e275f7a41",
+        "source": {
+          "id": "bf165a73-3c28-337b-af14-8591a6269b3d",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "2. Clean event (clean_event.groovy)",
+          "comments": "",
+          "instanceIdentifier": "23a11447-01a2-1000-c2e8-d145e0ae877b"
+        },
+        "destination": {
+          "id": "5b0e04b4-75c7-3286-a0af-194bbeffa4e7",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "3. Write clean events (Kafka: football_clean)",
+          "comments": "",
+          "instanceIdentifier": "23a114f3-01a2-1000-7d07-663a810fa185"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      },
+      {
+        "identifier": "409ebe08-5e92-3ef4-a061-28ce3b3a88cc",
+        "instanceIdentifier": "23a1153f-01a2-1000-53a0-4f5dc452f23a",
+        "source": {
+          "id": "5b0e04b4-75c7-3286-a0af-194bbeffa4e7",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "3. Write clean events (Kafka: football_clean)",
+          "comments": "",
+          "instanceIdentifier": "23a114f3-01a2-1000-7d07-663a810fa185"
+        },
+        "destination": {
+          "id": "5b0e04b4-75c7-3286-a0af-194bbeffa4e7",
+          "type": "PROCESSOR",
+          "groupId": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19",
+          "name": "3. Write clean events (Kafka: football_clean)",
+          "comments": "",
+          "instanceIdentifier": "23a114f3-01a2-1000-7d07-663a810fa185"
+        },
+        "labelIndex": 1,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "ef4c2f59-2d9c-354f-b3f0-ee4c289a1e19"
+      }
+    ],
+    "labels": [],
+    "funnels": [],
+    "controllerServices": [],
+    "variables": {},
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  }
+}
